@@ -1,0 +1,63 @@
+<div class="modal-overlay" id="orderModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+        <div class="modal-title">💎 ระบบสมาชิก & เติมเครดิต</div>
+        
+        <div style="background-color: #121214; padding: 10px; border-radius: 8px; margin-bottom: 15px;">
+            ชื่อผู้ใช้: <span id="displayUser" style="color:#ff4757; font-weight:bold;">TDKJC_USER</span><br>
+            เครดิตของคุณ: <span id="currentCredit" style="color:#3ae374; font-weight:bold;">0</span> ฿
+        </div>
+
+        <div class="modal-product-name" id="modalProductName">สินค้าที่เลือก...</div>
+
+        <div class="payment-info" style="text-align: left;">
+            <label style="font-size:12px; color:#a4a4a8;">เติมเครดิตด้วยซองของขวัญ TrueMoney Wallet:</label>
+            <input type="text" id="walletLinkInput" placeholder="วางลิงก์ซองของขวัญที่นี่..." style="width:100%; padding:8px; margin-top:5px; border-radius:4px; border:1px solid #ff4757; background:#121214; color:#fff;">
+            <button onclick="submitTopup()" style="width:100%; padding:8px; margin-top:8px; background:#ff4757; color:#fff; border:none; border-radius:4px; font-weight:bold; cursor:pointer;">⚡ กดเติมเงิน</button>
+        </div>
+
+        <p style="font-size: 13px; color: #a4a4a8;">ราคาสินค้าชิ้นนี้: <b id="modalProductPrice" style="color:#ff4757;">0 ฿</b></p>
+        <button onclick="buyWithCredit()" class="btn-confirm-link" style="border:none; color:#121214;">🛒 กดซื้อด้วยเครดิตในเว็บ</button>
+    </div>
+</div>
+
+<script>
+    // ดึงเครดิตล่าสุดมาโชว์เมื่อเปิดหน้าต่าง
+    function checkLatestCredit() {
+        fetch('/api/get-credit/TDKJC_USER')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('currentCredit').innerText = data.credit;
+            });
+    }
+
+    // ฟังก์ชันส่งลิงก์ซองเงินไปให้หลังบ้านตรวจสอบ
+    function submitTopup() {
+        const link = document.getElementById('walletLinkInput').value;
+        fetch('/api/topup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: 'TDKJC_USER', walletLink: link })
+        })
+        .then(res => res.json())
+        .then(data => {
+            alert(data.message);
+            if(data.success) {
+                document.getElementById('currentCredit').innerText = data.newCredit;
+                document.getElementById('walletLinkInput').value = '';
+            }
+        });
+    }
+
+    function buyWithCredit() {
+        const currentCredit = parseFloat(document.getElementById('currentCredit').innerText);
+        const price = parseFloat(document.getElementById('modalProductPrice').innerText);
+        
+        if (currentCredit >= price) {
+            alert("🎉 สั่งซื้อสินค้าสำเร็จแล้ว! ระบบตัดเครดิตเรียบร้อย");
+            // ในอนาคตเขียนให้ส่งข้อมูลไปส่งของในดิสคอร์ดหรือฐานข้อมูลเพิ่มตรงนี้ได้เลย
+        } else {
+            alert("❌ เครดิตของคุณไม่เพียงพอ กรุณาเติมเงินก่อนสั่งซื้อครับ");
+        }
+    }
+</script>

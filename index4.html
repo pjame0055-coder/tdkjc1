@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TDKJC Shop - ร้านค้าของเกม Roblox สุดพรีเมียม</title>
+    <style>
+        /* ตั้งค่าฟอนต์และธีมมืด (Dark Mode) */
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background-color: #121214;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* แถบเมนูด้านบน */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #1a1a1e;
+            border-bottom: 2px solid #ff4757;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 600;
+            color: #ff4757;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff4757;
+        }
+
+        /* แบนเนอร์หลัก */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(18,18,20,1)), url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1000') no-repeat center/cover;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 span {
+            color: #ff4757;
+        }
+
+        .hero p {
+            color: #a4a4a8;
+            font-size: 18px;
+        }
+
+        /* โซนแสดงรายการสินค้า */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px 20px 40px 20px;
+            flex-grow: 1;
+        }
+
+        /* ตกแต่งหัวข้อหมวดหมู่ */
+        .category-section {
+            margin-bottom: 50px;
+        }
+
+        .category-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #ffffff;
+            border-left: 5px solid #ff4757;
+            padding-left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-title span {
+            font-size: 14px;
+            background-color: #ff4757;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 300;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* การตกแต่งกล่องสินค้า */
+        .product-card {
+            background-color: #1a1a1e;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #2d2d35;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.2);
+            border-color: #ff4757;
+        }
+
+        /* กรอบรูปภาพสินค้า */
+        .product-img-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            background-color: #2d2d35;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge-special {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #ff4757;
+            color: white;
+            padding: 6px 12px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 6px;
+            z-index: 10;
+        }
+
+        .product-info {
+            padding: 22px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            color: #ffffff;
+        }
+
+        .product-contact {
+            font-size: 13px;
+            color: #3ae374;
+            margin-bottom: 15px;
+            background-color: rgba(58, 227, 116, 0.1);
+            padding: 6px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .product-price-box {
+            border-top: 1px solid #2d2d35;
+            padding-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        .product-price-label {
+            font-size: 14px;
+            color: #a4a4a8;
+        }
+
+        .product-price {
+            color: #ff4757;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        /* ปุ่มสั่งซื้อ */
+        .btn-buy-link {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #ff4757;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-buy-link:hover {
+            background-color: #ff6b81;
+        }
+
+        /* ท้ายเว็บไซต์ */
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #1a1a1e;
+            color: #a4a4a8;
+            border-top: 1px solid #2d2d35;
+            font-size: 14px;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">TDKJC Shop</div>
+        <nav>
+            <ul>
+                <li><a href="#">หน้าแรก</a></li>
+                <li><a href="#">ติดต่อเรา</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>ยินดีต้อนรับสู่ <span>TDKJC Shop</span></h1>
+        <p>แหล่งรวมสินค้าและบริการเกมสุดคุ้ม ปลอดภัย 100%</p>
+    </section>
+
+    <main class="container">
+        
+        <div class="category-section">
+            <h2 class="category-title">หมวดหมู่: Sailor Piece <span>⚓ GAME ITEMS & SERVICES</span></h2>
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <span class="badge-special">HOT ITEM</span>
+                        <img class="product-img" src="king.png" alt="ราชาน้ำเดียว" 
+                             onerror="this.onerror=function(){ this.onerror=function(){ this.style.display='none'; this.parentNode.insertAdjacentHTML('beforeend', '<div style=\'padding:110px 20px; text-align:center; color:#ff4757; font-weight:bold;\'>[ไม่พบรูปภาพราชาน้ำเดียว]</div>'); }; this.src='king.jpeg'; }; this.src='king.jpg';">
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <div class="product-name">เซ็ตพิเศษ: ราชาน้ำเดียว (1 เซ็ตสุดคุ้ม)</div>
+                            <div class="product-contact">💎 ติดต่อ: GOLDEN WIND & 💎 NAH'I WIN JUNE</div>
+                        </div>
+                        <div>
+                            <div class="product-price-box">
+                                <span class="product-price-label">ราคา</span>
+                                <div class="product-price">10 ฿</div>
+                            </div>
+                            <a href="https://www.facebook.com/share/18eZwNDxa6/" target="_blank" class="btn-buy-link">สั่งซื้อสินค้าที่นี่</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img-container">
+                        <span class="badge-special">NEW SERVICE</span>
+                        <img class="product-img" src="afk.png" alt="รับ afk sailor piece" 
+                             onerror="this.onerror=function(){ this.onerror=function(){ this.style.display='none'; this.parentNode.insertAdjacentHTML('beforeend', '<div style=\'padding:110px 20px; text-align:center; color:#ff4757; font-weight:bold;\'>[ไม่พบรูปภาพรับ AFK]</div>'); }; this.src='afk.jpeg'; }; this.src='afk.jpg';">
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <div class="product-name">บริการรับฟาร์ม: รับ afk sailor piece สุดคุ้ม</div>
+                            <div style="font-size:13px; color:#a4a4a8; margin-bottom:12px;">เลือกระยะเวลาได้: 1 วัน / 2 วัน / 3 วัน</div>
+                        </div>
+                        <div>
+                            <div class="product-price-box">
+                                <span class="product-price-label">ราคาเริ่มต้น</span>
+                                <div class="product-price">5 ฿ - 12 ฿</div>
+                            </div>
+                            <a href="https://www.facebook.com/share/18eZwNDxa6/" target="_blank" class="btn-buy-link">ติดต่อใช้บริการที่นี่</a>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 TDKJC Shop - All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
